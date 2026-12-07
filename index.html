@@ -514,66 +514,19 @@
       position: relative;
       width: 100%;
       height: 100%;
+      max-width: calc(100dvh * 9 / 16);
       background: #000000;
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
-    .video-box video {
+    .video-box iframe {
       width: 100%;
       height: 100%;
-      max-width: 100%;
-      max-height: 100%;
-      object-fit: contain;
+      border: 0;
       display: block;
       background: #000000;
-    }
-
-    .player-overlay-msg {
-      position: absolute;
-      inset: 0;
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 14px;
-      background: rgba(8, 19, 32, 0.74);
-      color: #fff;
-      padding: 20px;
-      text-align: center;
-      font-size: 1.12rem;
-      font-weight: 700;
-    }
-
-    .player-overlay-msg.visible {
-      display: flex;
-    }
-
-    .overlay-action-btn {
-      border: none;
-      background: #0e7490;
-      color: #fff;
-      font-family: inherit;
-      font-size: 1.25rem;
-      font-weight: 900;
-      padding: 16px 32px;
-      border-radius: 999px;
-      cursor: pointer;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
-    }
-
-    .spinner {
-      width: 44px;
-      height: 44px;
-      border: 4px solid rgba(255, 255, 255, 0.25);
-      border-top-color: #38bdf8;
-      border-radius: 50%;
-      animation: spin 0.8s linear infinite;
-    }
-
-    @keyframes spin {
-      to { transform: rotate(360deg); }
     }
   </style>
 </head>
@@ -681,13 +634,10 @@
     </main>
   </div>
 
-  <!-- Step 3: 100% Fullscreen Vertical Video Player -->
+  <!-- Step 3: 100% Fullscreen YouTube Vertical Video Player -->
   <section id="stepPlayer" class="player-screen" role="dialog" aria-modal="true" aria-label="影片播放">
     <button type="button" id="backToLangBtn" class="floating-back" aria-label="返回上一頁">←</button>
-    <div class="video-box">
-      <video id="videoEl" controls playsinline webkit-playsinline preload="metadata"></video>
-      <div id="playerOverlayMsg" class="player-overlay-msg"></div>
-    </div>
+    <div id="videoBox" class="video-box"></div>
   </section>
 
   <script>
@@ -696,18 +646,18 @@
         tag: "電腦斷層 CT",
         title: "電腦斷層 CT Scan",
         langs: {
-          zh:    { src: "videos/ct-zh.mp4",    poster: "assets/posters/ct-zh.jpg" },
-          taigi: { src: "videos/ct-taigi.mp4", poster: "assets/posters/ct-taigi.jpg" },
-          en:    { src: "videos/ct-en.mp4",    poster: "assets/posters/ct-en.jpg" }
+          zh:    { ytId: "9bni2tAsDPI", hl: "zh-TW" },
+          taigi: { ytId: "w2gvLmMzlNg", hl: "zh-TW" },
+          en:    { ytId: "tS14x3Awf6s", hl: "en" }
         }
       },
       mri: {
         tag: "磁振造影 MRI",
         title: "磁振造影 MRI",
         langs: {
-          zh:    { src: "videos/mri-zh.mp4",    poster: "assets/posters/mri-zh.jpg" },
-          taigi: { src: "videos/mri-taigi.mp4", poster: "assets/posters/mri-taigi.jpg" },
-          en:    { src: "videos/mri-en.mp4",    poster: "assets/posters/mri-en.jpg" }
+          zh:    { ytId: "Hiiz4LkRtTw", hl: "zh-TW" },
+          taigi: { ytId: "OXuL7q9AmwE", hl: "zh-TW" },
+          en:    { ytId: "Y6JfTs3f_Jo", hl: "en" }
         }
       }
     };
@@ -720,8 +670,7 @@
     const stepPlayer = document.getElementById("stepPlayer");
     const selectedExamTag = document.getElementById("selectedExamTag");
     const langChoices = document.getElementById("langChoices");
-    const videoEl = document.getElementById("videoEl");
-    const overlayMsg = document.getElementById("playerOverlayMsg");
+    const videoBox = document.getElementById("videoBox");
     let pushedPlayerHistory = false;
 
     function updateUrl(exam, lang, push = true) {
@@ -734,36 +683,7 @@
     }
 
     function stopVideo() {
-      videoEl.pause();
-      videoEl.removeAttribute("src");
-      videoEl.load();
-      setOverlay(null);
-    }
-
-    function setOverlay(mode) {
-      if (!mode) {
-        overlayMsg.classList.remove("visible");
-        overlayMsg.innerHTML = "";
-        return;
-      }
-      overlayMsg.classList.add("visible");
-      if (mode === "loading") {
-        overlayMsg.innerHTML = `<div class="spinner"></div><div>影片載入中 · Loading…</div>`;
-      } else if (mode === "tap") {
-        overlayMsg.innerHTML = `<button type="button" class="overlay-action-btn" id="tapPlayBtn">▶ 點擊播放 / Play</button>`;
-        document.getElementById("tapPlayBtn").addEventListener("click", () => {
-          setOverlay(null);
-          videoEl.play().catch(() => {});
-        });
-      } else if (mode === "error") {
-        overlayMsg.innerHTML = `
-          <div>無法載入影片，請重試<br/>Unable to load video</div>
-          <button type="button" class="overlay-action-btn" id="retryBtn">重新載入 / Retry</button>
-        `;
-        document.getElementById("retryBtn").addEventListener("click", () => {
-          playVideo(currentExam, currentLang, { push: false, autoplay: true });
-        });
-      }
+      videoBox.innerHTML = "";
     }
 
     function showExamStep(push = true) {
@@ -804,26 +724,29 @@
       pushedPlayerHistory = push;
 
       const entry = EXAMS[exam].langs[lang];
+      const qs = new URLSearchParams({
+        autoplay: autoplay ? "1" : "0",
+        playsinline: "1",
+        rel: "0",
+        modestbranding: "1",
+        fs: "1",
+        hl: entry.hl
+      });
+
+      const iframe = document.createElement("iframe");
+      iframe.src = `https://www.youtube.com/embed/${entry.ytId}?${qs.toString()}`;
+      iframe.title = EXAMS[exam].title;
+      iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen";
+      iframe.allowFullscreen = true;
+      iframe.referrerPolicy = "strict-origin-when-cross-origin";
+
+      videoBox.innerHTML = "";
+      videoBox.appendChild(iframe);
 
       document.body.classList.add("player-active");
       stepExam.classList.remove("active");
       stepLang.classList.remove("active");
       stepPlayer.classList.add("active");
-
-      setOverlay("loading");
-      videoEl.pause();
-      videoEl.poster = entry.poster;
-      videoEl.src = entry.src;
-      videoEl.load();
-
-      if (autoplay) {
-        const p = videoEl.play();
-        if (p && typeof p.then === "function") {
-          p.then(() => setOverlay(null)).catch(() => setOverlay("tap"));
-        }
-      } else {
-        setOverlay("tap");
-      }
 
       updateUrl(exam, lang, push);
     }
@@ -847,15 +770,6 @@
         history.back();
       } else {
         showLangStep(currentExam, false);
-      }
-    });
-
-    videoEl.addEventListener("playing", () => setOverlay(null));
-    videoEl.addEventListener("canplay", () => { if (!videoEl.paused) setOverlay(null); });
-    videoEl.addEventListener("waiting", () => { if (!videoEl.paused) setOverlay("loading"); });
-    videoEl.addEventListener("error", () => {
-      if (stepPlayer.classList.contains("active") && videoEl.getAttribute("src")) {
-        setOverlay("error");
       }
     });
 

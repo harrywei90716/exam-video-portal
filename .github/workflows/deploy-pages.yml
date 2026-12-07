@@ -3,8 +3,6 @@ name: Deploy Video Portal to GitHub Pages
 on:
   push:
     branches: ["main"]
-  release:
-    types: [published, edited]
   workflow_dispatch:
 
 permissions:
@@ -28,20 +26,9 @@ jobs:
 
       - name: Assemble static site
         run: |
-          mkdir -p _site/videos
+          mkdir -p _site
           cp index.html .nojekyll _site/
           cp -r assets _site/
-
-      - name: Download MP4 videos from GitHub Release (not tracked in Git)
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          gh release download videos-v1 \
-            --repo "${{ github.repository }}" \
-            --pattern "*.mp4" \
-            --dir _site/videos \
-            --clobber
-          ls -lh _site/videos
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
