@@ -1,0 +1,56 @@
+name: Deploy Video Portal to GitHub Pages
+
+on:
+  push:
+    branches: ["main"]
+  release:
+    types: [published, edited]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout portal source
+        uses: actions/checkout@v4
+
+      - name: Assemble static site
+        run: |
+          mkdir -p _site/videos
+          cp index.html .nojekyll _site/
+          cp -r assets _site/
+
+      - name: Download MP4 videos from GitHub Release (not tracked in Git)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release download videos-v1 \
+            --repo "${{ github.repository }}" \
+            --pattern "*.mp4" \
+            --dir _site/videos \
+            --clobber
+          ls -lh _site/videos
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "_site"
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
