@@ -2,8 +2,8 @@
 
 ## 兩個獨立入口網址（直接選語言播放）
 
-- **電腦斷層（CT）**：https://harrywei90716.github.io/ntuh-imaging-videos/ct/
-- **磁振造影（MRI）**：https://harrywei90716.github.io/ntuh-imaging-videos/mri/
+- **電腦斷層（CT）**：https://harrywei90716.github.io/exam-video-portal/ct/
+- **磁振造影（MRI）**：https://harrywei90716.github.io/exam-video-portal/mri/
 
 （各自支援 `?lang=zh`、`?lang=taigi`、`?lang=en` 直達特定語言）
 
