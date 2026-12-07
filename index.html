@@ -4,29 +4,22 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#0f2942" />
-  <meta name="description" content="臺大醫院影像醫學部檢查前衛教影片導覽：電腦斷層（CT）與磁振造影（MRI），提供國語、台語及英語版本。" />
+  <meta name="description" content="臺大醫院影像醫學部檢查前衛教影片：選擇檢查儀器與語言即可播放。" />
   <title>臺大醫院影像醫學部｜檢查前衛教影片</title>
   <style>
     :root {
-      --bg: #f4f7fb;
+      --bg: #f3f7fb;
       --surface: #ffffff;
-      --surface-soft: #f8fafc;
       --navy: #0f2942;
-      --navy-2: #163a5f;
       --teal: #0e7490;
-      --teal-soft: #ecfeff;
-      --teal-border: #a5f3fc;
-      --ct-accent: #0e7490;
+      --ct: #0e7490;
       --ct-soft: #ecfeff;
-      --ct-border: #bae6fd;
-      --mri-accent: #1d4ed8;
+      --mri: #1d4ed8;
       --mri-soft: #eff6ff;
-      --mri-border: #bfdbfe;
       --text: #1e293b;
       --muted: #64748b;
-      --border: #e2e8f0;
-      --shadow: 0 8px 24px rgba(15, 41, 66, 0.08);
-      --radius: 18px;
+      --border: #dbe4ef;
+      --shadow: 0 10px 28px rgba(15, 41, 66, 0.08);
     }
 
     * {
@@ -36,7 +29,6 @@
 
     html {
       font-size: 16px;
-      scroll-behavior: smooth;
     }
 
     body {
@@ -47,197 +39,192 @@
       font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.55;
-      overflow-x: clip;
+      line-height: 1.45;
     }
 
-    body.modal-open {
+    body.player-active {
       overflow: hidden;
+      background: #081320;
     }
 
-    /* Header */
+    /* Compact Header */
     .topbar {
       background: linear-gradient(135deg, #0f2942 0%, #0e4d64 60%, #0e7490 100%);
       color: #fff;
-      padding: 16px 16px 20px;
-      box-shadow: 0 4px 18px rgba(15, 41, 66, 0.16);
+      padding: 14px 16px;
+      box-shadow: 0 4px 16px rgba(15, 41, 66, 0.14);
     }
 
     .topbar-inner {
-      max-width: 980px;
+      max-width: 760px;
       margin: 0 auto;
       display: flex;
       align-items: center;
-      justify-content: space-between;
       gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      min-width: 0;
     }
 
     .logo-badge {
-      background: #ffffff;
-      border-radius: 12px;
-      padding: 5px 10px;
+      background: #fff;
+      border-radius: 10px;
+      padding: 4px 9px;
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      box-shadow: 0 2px 8px rgba(15, 41, 66, 0.2);
       flex-shrink: 0;
     }
 
     .logo-badge img {
-      height: 36px;
+      height: 32px;
       width: auto;
       display: block;
     }
 
     .brand-text h1 {
       margin: 0;
-      font-size: clamp(1.12rem, 1rem + 0.6vw, 1.42rem);
+      font-size: clamp(1.08rem, 1rem + 0.5vw, 1.32rem);
       font-weight: 800;
-      letter-spacing: 0.3px;
-      line-height: 1.25;
+      line-height: 1.2;
     }
 
     .brand-text p {
       margin: 2px 0 0;
-      font-size: 0.88rem;
+      font-size: 0.84rem;
       color: rgba(255, 255, 255, 0.88);
     }
 
-    .ui-lang-switch {
-      display: inline-flex;
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      border-radius: 999px;
-      padding: 3px;
-      gap: 3px;
-      flex-shrink: 0;
-    }
-
-    .ui-lang-btn {
-      border: none;
-      background: transparent;
-      color: rgba(255, 255, 255, 0.9);
-      font-family: inherit;
-      font-size: 0.85rem;
-      font-weight: 700;
-      padding: 6px 12px;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: background 0.18s ease, color 0.18s ease;
-    }
-
-    .ui-lang-btn.active {
-      background: #ffffff;
-      color: var(--navy);
-      box-shadow: 0 2px 6px rgba(15, 41, 66, 0.18);
-    }
-
-    /* Main Container */
+    /* Step Container */
     main {
       flex: 1;
       width: 100%;
-      max-width: 980px;
+      max-width: 760px;
       margin: 0 auto;
-      padding: 20px 16px 36px;
-    }
-
-    .intro-banner {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px 18px;
-      margin-bottom: 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      box-shadow: 0 2px 10px rgba(15, 41, 66, 0.04);
-    }
-
-    .intro-banner-text h2 {
-      margin: 0 0 4px;
-      font-size: 1.12rem;
-      color: var(--navy);
-      font-weight: 800;
-    }
-
-    .intro-banner-text p {
-      margin: 0;
-      font-size: 0.94rem;
-      color: var(--muted);
-    }
-
-    .show-all-btn {
-      display: none;
-      align-items: center;
-      gap: 6px;
-      border: 1px solid var(--teal);
-      background: var(--teal-soft);
-      color: var(--teal);
-      font-family: inherit;
-      font-size: 0.92rem;
-      font-weight: 700;
-      padding: 9px 14px;
-      border-radius: 999px;
-      cursor: pointer;
-    }
-
-    .show-all-btn.visible {
-      display: inline-flex;
-    }
-
-    /* Exam Cards Grid */
-    .exam-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 20px;
-      align-items: start;
-    }
-
-    .exam-grid.single-exam {
-      grid-template-columns: minmax(0, 520px);
-      justify-content: center;
-    }
-
-    @media (max-width: 760px) {
-      .exam-grid {
-        grid-template-columns: 1fr;
-        gap: 18px;
-      }
-    }
-
-    .exam-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
-      box-shadow: var(--shadow);
+      padding: 20px 16px 32px;
       display: flex;
       flex-direction: column;
     }
 
-    .exam-card.hidden {
+    .screen {
       display: none;
+      flex-direction: column;
+      gap: 18px;
+      animation: fadeIn 0.2s ease;
     }
 
-    .card-cover {
+    .screen.active {
+      display: flex;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Step Indicator */
+    .steps {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .step-pill {
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: #e6eef6;
+      color: var(--muted);
+    }
+
+    .step-pill.current {
+      background: var(--navy);
+      color: #ffffff;
+    }
+
+    .step-pill.done {
+      background: #d1fae5;
+      color: #065f46;
+    }
+
+    .screen-heading {
+      text-align: center;
+    }
+
+    .screen-heading h2 {
+      margin: 0;
+      font-size: clamp(1.35rem, 1.15rem + 1vw, 1.65rem);
+      font-weight: 900;
+      color: var(--navy);
+    }
+
+    .screen-heading p {
+      margin: 4px 0 0;
+      font-size: 0.95rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* Step 1: Machine Selection Cards */
+    .exam-choices {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    @media (max-width: 640px) {
+      .exam-choices {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .exam-choice-btn {
+      appearance: none;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      border-radius: 20px;
+      padding: 0;
+      overflow: hidden;
+      text-align: left;
+      cursor: pointer;
+      font-family: inherit;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.14s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .exam-choice-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 32px rgba(15, 41, 66, 0.13);
+    }
+
+    .exam-choice-btn:active {
+      transform: scale(0.985);
+    }
+
+    .exam-choice-btn[data-exam="ct"]:hover,
+    .exam-choice-btn[data-exam="ct"]:focus-visible {
+      border-color: var(--ct);
+      outline: none;
+    }
+
+    .exam-choice-btn[data-exam="mri"]:hover,
+    .exam-choice-btn[data-exam="mri"]:focus-visible {
+      border-color: var(--mri);
+      outline: none;
+    }
+
+    .exam-thumb {
       position: relative;
+      width: 100%;
       aspect-ratio: 16 / 9;
       background: #e6f2fa;
       overflow: hidden;
       border-bottom: 1px solid var(--border);
     }
 
-    .card-cover img {
+    .exam-thumb img {
       width: 100%;
       height: 100%;
       object-fit: cover;
@@ -245,328 +232,227 @@
       display: block;
     }
 
-    .exam-badge {
+    .exam-code {
       position: absolute;
       top: 12px;
       left: 12px;
-      padding: 5px 12px;
+      padding: 5px 14px;
       border-radius: 999px;
-      font-size: 0.84rem;
-      font-weight: 800;
+      font-size: 0.95rem;
+      font-weight: 900;
       color: #fff;
-      letter-spacing: 0.4px;
-      box-shadow: 0 3px 10px rgba(15, 41, 66, 0.22);
+      letter-spacing: 0.5px;
+      box-shadow: 0 4px 10px rgba(15, 41, 66, 0.24);
     }
 
-    .exam-card[data-exam="ct"] .exam-badge {
-      background: var(--ct-accent);
+    .exam-choice-btn[data-exam="ct"] .exam-code {
+      background: var(--ct);
     }
 
-    .exam-card[data-exam="mri"] .exam-badge {
-      background: var(--mri-accent);
+    .exam-choice-btn[data-exam="mri"] .exam-code {
+      background: var(--mri);
     }
 
-    .card-body {
+    .exam-info {
       padding: 18px 18px 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .card-title-group h3 {
-      margin: 0;
-      font-size: 1.32rem;
-      font-weight: 800;
-      color: var(--navy);
-      line-height: 1.3;
-    }
-
-    .card-subtitle {
-      margin: 3px 0 0;
-      font-size: 0.9rem;
-      color: var(--muted);
-      font-weight: 600;
-    }
-
-    .card-topics {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin: 0;
-      padding: 0;
-      list-style: none;
-    }
-
-    .card-topics li {
-      font-size: 0.82rem;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      color: #334155;
-    }
-
-    .lang-list-label {
-      font-size: 0.9rem;
-      font-weight: 700;
-      color: var(--navy);
-      margin: 2px 0 -4px;
-    }
-
-    .lang-buttons {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .play-btn {
-      width: 100%;
-      min-height: 60px;
-      border: 2px solid var(--border);
-      background: #ffffff;
-      border-radius: 14px;
-      padding: 10px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      cursor: pointer;
-      font-family: inherit;
-      text-align: left;
-      transition: transform 0.12s ease, border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
     }
 
-    .play-btn:hover {
-      box-shadow: 0 6px 16px rgba(15, 41, 66, 0.1);
-      transform: translateY(-1px);
-    }
-
-    .play-btn:active {
-      transform: scale(0.985);
-    }
-
-    .exam-card[data-exam="ct"] .play-btn:hover,
-    .exam-card[data-exam="ct"] .play-btn:focus-visible {
-      border-color: var(--ct-accent);
-      background: var(--ct-soft);
-      outline: none;
-    }
-
-    .exam-card[data-exam="mri"] .play-btn:hover,
-    .exam-card[data-exam="mri"] .play-btn:focus-visible {
-      border-color: var(--mri-accent);
-      background: var(--mri-soft);
-      outline: none;
-    }
-
-    .play-btn-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      min-width: 0;
-    }
-
-    .lang-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 11px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.95rem;
-      font-weight: 800;
-      flex-shrink: 0;
-    }
-
-    .exam-card[data-exam="ct"] .lang-icon {
-      background: var(--ct-soft);
-      color: var(--ct-accent);
-      border: 1px solid var(--ct-border);
-    }
-
-    .exam-card[data-exam="mri"] .lang-icon {
-      background: var(--mri-soft);
-      color: var(--mri-accent);
-      border: 1px solid var(--mri-border);
-    }
-
-    .lang-meta {
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
-    }
-
-    .lang-name {
-      font-size: 1.08rem;
-      font-weight: 800;
+    .exam-name {
+      font-size: 1.38rem;
+      font-weight: 900;
       color: var(--navy);
       line-height: 1.25;
     }
 
-    .lang-duration {
-      font-size: 0.84rem;
+    .exam-en {
+      margin-top: 3px;
+      font-size: 0.9rem;
       color: var(--muted);
       font-weight: 600;
     }
 
-    .play-pill {
+    .exam-arrow {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 8px 14px;
-      border-radius: 999px;
-      font-size: 0.94rem;
-      font-weight: 800;
+      justify-content: center;
+      font-size: 1.25rem;
+      font-weight: 900;
       color: #fff;
       flex-shrink: 0;
     }
 
-    .exam-card[data-exam="ct"] .play-pill {
-      background: var(--ct-accent);
+    .exam-choice-btn[data-exam="ct"] .exam-arrow {
+      background: var(--ct);
     }
 
-    .exam-card[data-exam="mri"] .play-pill {
-      background: var(--mri-accent);
+    .exam-choice-btn[data-exam="mri"] .exam-arrow {
+      background: var(--mri);
     }
 
-    /* Info & Contact Section */
-    .info-section {
-      margin-top: 26px;
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
-    }
-
-    @media (max-width: 760px) {
-      .info-section {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .info-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px 18px;
-      box-shadow: 0 2px 10px rgba(15, 41, 66, 0.04);
-    }
-
-    .info-card h4 {
-      margin: 0 0 10px;
-      font-size: 1rem;
-      color: var(--navy);
-      font-weight: 800;
+    /* Step 2: Language Selection */
+    .back-row {
       display: flex;
       align-items: center;
-      gap: 8px;
-    }
-
-    .info-note {
-      margin: 0 0 10px;
-      font-size: 0.85rem;
-      color: var(--muted);
-    }
-
-    .phone-list {
-      margin: 0;
-      padding: 0;
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .phone-list li {
-      display: flex;
-      align-items: baseline;
       justify-content: space-between;
       gap: 10px;
-      flex-wrap: wrap;
-      font-size: 0.92rem;
-      padding-bottom: 6px;
-      border-bottom: 1px dashed var(--border);
     }
 
-    .phone-list li:last-child {
-      border-bottom: none;
-      padding-bottom: 0;
-    }
-
-    .phone-loc {
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    .phone-link {
-      color: var(--teal);
-      font-weight: 800;
-      text-decoration: none;
-      white-space: nowrap;
-    }
-
-    .phone-link:hover {
-      text-decoration: underline;
-    }
-
-    /* Quick Cross-Link & Footer */
-    .extra-bar {
-      margin-top: 18px;
+    .nav-back-btn {
+      border: 1.5px solid var(--border);
       background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .extra-link {
       color: var(--navy);
-      font-weight: 700;
-      text-decoration: none;
-      font-size: 0.95rem;
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 800;
+      padding: 10px 16px;
+      border-radius: 999px;
+      cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 6px;
     }
 
-    .extra-link:hover {
-      color: var(--teal);
-      text-decoration: underline;
+    .nav-back-btn:active {
+      background: #e2e8f0;
     }
 
-    .staff-btn {
-      border: 1px solid var(--border);
-      background: var(--surface-soft);
-      color: var(--muted);
-      font-family: inherit;
-      font-size: 0.85rem;
-      font-weight: 700;
-      padding: 7px 12px;
-      border-radius: 10px;
+    .selected-exam-tag {
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .selected-exam-tag.ct {
+      background: var(--ct);
+    }
+
+    .selected-exam-tag.mri {
+      background: var(--mri);
+    }
+
+    .lang-choices {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      max-width: 520px;
+      width: 100%;
+      margin: 4px auto 0;
+    }
+
+    .lang-choice-btn {
+      appearance: none;
+      width: 100%;
+      min-height: 82px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      border-radius: 18px;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
       cursor: pointer;
+      font-family: inherit;
+      text-align: left;
+      box-shadow: var(--shadow);
+      transition: transform 0.12s ease, border-color 0.16s ease, background 0.16s ease;
     }
 
-    .staff-btn:hover {
+    .lang-choice-btn:active {
+      transform: scale(0.985);
+    }
+
+    .lang-choices.ct .lang-choice-btn:hover,
+    .lang-choices.ct .lang-choice-btn:focus-visible {
+      border-color: var(--ct);
+      background: var(--ct-soft);
+      outline: none;
+    }
+
+    .lang-choices.mri .lang-choice-btn:hover,
+    .lang-choices.mri .lang-choice-btn:focus-visible {
+      border-color: var(--mri);
+      background: var(--mri-soft);
+      outline: none;
+    }
+
+    .lang-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .lang-badge {
+      width: 50px;
+      height: 50px;
+      border-radius: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    .lang-choices.ct .lang-badge {
+      background: var(--ct-soft);
+      color: var(--ct);
+      border: 1.5px solid #a5f3fc;
+    }
+
+    .lang-choices.mri .lang-badge {
+      background: var(--mri-soft);
+      color: var(--mri);
+      border: 1.5px solid #bfdbfe;
+    }
+
+    .lang-title {
+      font-size: 1.32rem;
+      font-weight: 900;
       color: var(--navy);
-      border-color: #cbd5e1;
+      line-height: 1.2;
     }
 
-    footer {
-      text-align: center;
-      padding: 16px;
-      font-size: 0.82rem;
+    .lang-sub {
+      margin-top: 3px;
+      font-size: 0.92rem;
       color: var(--muted);
+      font-weight: 600;
     }
 
-    /* Fullscreen Vertical Video Player Overlay */
-    .player-overlay {
+    .lang-play-pill {
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 1rem;
+      font-weight: 800;
+      color: #fff;
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+
+    .lang-choices.ct .lang-play-pill {
+      background: var(--ct);
+    }
+
+    .lang-choices.mri .lang-play-pill {
+      background: var(--mri);
+    }
+
+    /* Step 3: Fullscreen Vertical Video Player */
+    .player-screen {
       position: fixed;
       inset: 0;
-      z-index: 1000;
+      z-index: 100;
       background: #081320;
       color: #ffffff;
       display: none;
@@ -576,39 +462,32 @@
       padding-bottom: env(safe-area-inset-bottom);
     }
 
-    .player-overlay.open {
+    .player-screen.active {
       display: flex;
     }
 
-    .player-header {
+    .player-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
       padding: 10px 14px;
-      background: rgba(15, 41, 66, 0.95);
+      background: rgba(15, 41, 66, 0.96);
       border-bottom: 1px solid rgba(255, 255, 255, 0.12);
       flex-shrink: 0;
     }
 
-    .back-btn {
-      border: 1px solid rgba(255, 255, 255, 0.25);
+    .player-back {
+      border: 1px solid rgba(255, 255, 255, 0.28);
       background: rgba(255, 255, 255, 0.12);
-      color: #ffffff;
+      color: #fff;
       font-family: inherit;
       font-size: 0.95rem;
-      font-weight: 700;
+      font-weight: 800;
       padding: 8px 14px;
       border-radius: 999px;
       cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
       flex-shrink: 0;
-    }
-
-    .back-btn:active {
-      background: rgba(255, 255, 255, 0.24);
     }
 
     .player-title {
@@ -619,22 +498,10 @@
       overflow: hidden;
       text-overflow: ellipsis;
       min-width: 0;
+      flex: 1;
     }
 
-    .share-btn {
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      background: transparent;
-      color: #ffffff;
-      font-family: inherit;
-      font-size: 0.86rem;
-      font-weight: 700;
-      padding: 7px 12px;
-      border-radius: 999px;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    .player-lang-bar {
+    .player-lang-tabs {
       display: flex;
       justify-content: center;
       gap: 8px;
@@ -644,19 +511,19 @@
       flex-shrink: 0;
     }
 
-    .player-lang-pill {
-      border: 1px solid rgba(255, 255, 255, 0.22);
+    .player-lang-tab {
+      border: 1px solid rgba(255, 255, 255, 0.24);
       background: rgba(255, 255, 255, 0.08);
-      color: rgba(255, 255, 255, 0.86);
+      color: rgba(255, 255, 255, 0.9);
       font-family: inherit;
-      font-size: 0.9rem;
-      font-weight: 700;
-      padding: 6px 14px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      padding: 6px 16px;
       border-radius: 999px;
       cursor: pointer;
     }
 
-    .player-lang-pill.active {
+    .player-lang-tab.active {
       background: #38bdf8;
       border-color: #38bdf8;
       color: #082032;
@@ -669,68 +536,65 @@
       align-items: center;
       justify-content: center;
       padding: 10px 12px 14px;
-      position: relative;
     }
 
-    .video-frame {
+    .video-box {
       position: relative;
       height: 100%;
       max-height: 100%;
       max-width: 100%;
       aspect-ratio: 9 / 16;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: #000000;
+      background: #000;
       border-radius: 14px;
       overflow: hidden;
       box-shadow: 0 12px 36px rgba(0, 0, 0, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
-    .video-frame video {
+    .video-box video {
       width: 100%;
       height: 100%;
       object-fit: contain;
-      background: #000000;
       display: block;
+      background: #000;
     }
 
-    .player-status {
+    .player-overlay-msg {
       position: absolute;
       inset: 0;
       display: none;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 12px;
+      gap: 14px;
       background: rgba(8, 19, 32, 0.72);
-      color: #ffffff;
+      color: #fff;
       padding: 20px;
       text-align: center;
-      pointer-events: none;
     }
 
-    .player-status.visible {
+    .player-overlay-msg.visible {
       display: flex;
-      pointer-events: auto;
     }
 
-    .big-play-overlay {
+    .overlay-action-btn {
       border: none;
-      background: rgba(14, 116, 144, 0.95);
-      color: #ffffff;
+      background: #0e7490;
+      color: #fff;
       font-family: inherit;
-      font-size: 1.1rem;
+      font-size: 1.15rem;
       font-weight: 800;
-      padding: 14px 26px;
+      padding: 14px 28px;
       border-radius: 999px;
       cursor: pointer;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
     }
 
     .spinner {
-      width: 38px;
-      height: 38px;
+      width: 40px;
+      height: 40px;
       border: 4px solid rgba(255, 255, 255, 0.25);
       border-top-color: #38bdf8;
       border-radius: 50%;
@@ -740,775 +604,351 @@
     @keyframes spin {
       to { transform: rotate(360deg); }
     }
-
-    /* Staff Links Modal */
-    .dialog-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 1100;
-      background: rgba(15, 41, 66, 0.6);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-
-    .dialog-backdrop.open {
-      display: flex;
-    }
-
-    .dialog-box {
-      background: #ffffff;
-      border-radius: 18px;
-      max-width: 520px;
-      width: 100%;
-      padding: 20px;
-      box-shadow: 0 20px 50px rgba(15, 41, 66, 0.28);
-    }
-
-    .dialog-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 12px;
-    }
-
-    .dialog-head h3 {
-      margin: 0;
-      font-size: 1.1rem;
-      color: var(--navy);
-    }
-
-    .dialog-close {
-      border: none;
-      background: var(--surface-soft);
-      color: var(--navy);
-      width: 32px;
-      height: 32px;
-      border-radius: 8px;
-      font-size: 1.1rem;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .link-row {
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 12px;
-      margin-bottom: 10px;
-      background: var(--surface-soft);
-    }
-
-    .link-row-label {
-      font-size: 0.88rem;
-      font-weight: 800;
-      color: var(--navy);
-      margin-bottom: 4px;
-    }
-
-    .link-row-url {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .link-row-url input {
-      flex: 1;
-      min-width: 0;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 6px 8px;
-      font-size: 0.82rem;
-      background: #ffffff;
-      color: var(--text);
-    }
-
-    .copy-sm-btn {
-      border: none;
-      background: var(--teal);
-      color: #ffffff;
-      font-family: inherit;
-      font-size: 0.82rem;
-      font-weight: 700;
-      padding: 7px 12px;
-      border-radius: 8px;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    .toast {
-      position: fixed;
-      bottom: 24px;
-      left: 50%;
-      transform: translateX(-50%) translateY(20px);
-      background: rgba(15, 41, 66, 0.94);
-      color: #ffffff;
-      padding: 10px 18px;
-      border-radius: 999px;
-      font-size: 0.9rem;
-      font-weight: 700;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s ease, transform 0.2s ease;
-      z-index: 1200;
-      white-space: nowrap;
-    }
-
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
   </style>
 </head>
 <body>
   <header class="topbar">
     <div class="topbar-inner">
-      <div class="brand">
-        <div class="logo-badge">
-          <img src="assets/ntuh_logo.png" alt="臺大醫院 NTUH" />
-        </div>
-        <div class="brand-text">
-          <h1 data-i18n="deptTitle">臺大醫院影像醫學部</h1>
-          <p data-i18n="siteSubtitle">檢查前衛教影片導覽 · Pre-Exam Video Guide</p>
-        </div>
+      <div class="logo-badge">
+        <img src="assets/ntuh_logo.png" alt="臺大醫院 NTUH" />
       </div>
-
-      <div class="ui-lang-switch" role="group" aria-label="Interface Language">
-        <button type="button" class="ui-lang-btn active" data-ui-lang="zh">繁體中文</button>
-        <button type="button" class="ui-lang-btn" data-ui-lang="en">English</button>
+      <div class="brand-text">
+        <h1>臺大醫院影像醫學部</h1>
+        <p>檢查前衛教影片 · Pre-Exam Video</p>
       </div>
     </div>
   </header>
 
   <main>
-    <section class="intro-banner">
-      <div class="intro-banner-text">
-        <h2 data-i18n="introTitle">請選擇您的檢查項目與播放語言</h2>
-        <p data-i18n="introDesc">建議開啟手機聲音觀看；影片長度約 2.5 至 5 分鐘，幫助您一次完成來院前準備。</p>
-      </div>
-      <button type="button" id="showAllBtn" class="show-all-btn" data-i18n="showAllBtn">顯示全部檢查項目</button>
-    </section>
-
-    <section id="examGrid" class="exam-grid">
-      <!-- CT Card -->
-      <article class="exam-card" data-exam="ct">
-        <div class="card-cover">
-          <img src="assets/posters/ct-zh.jpg" alt="電腦斷層檢查（CT）衛教影片封面" loading="eager" />
-          <span class="exam-badge" data-i18n="ctBadge">CT · 4 項準備重點</span>
-        </div>
-        <div class="card-body">
-          <div class="card-title-group">
-            <h3 data-i18n="ctTitle">電腦斷層檢查（CT）</h3>
-            <p class="card-subtitle" data-i18n="ctSub">Computed Tomography Pre-Exam Guide</p>
-          </div>
-          <ul class="card-topics">
-            <li data-i18n="ctTag1">必帶文件與抽血</li>
-            <li data-i18n="ctTag2">禁食與用藥</li>
-            <li data-i18n="ctTag3">無金屬衣物</li>
-            <li data-i18n="ctTag4">病史與報到</li>
-          </ul>
-          <div class="lang-list-label" data-i18n="chooseLang">選擇語言立即觀看：</div>
-          <div class="lang-buttons">
-            <button type="button" class="play-btn" data-exam="ct" data-lang="zh">
-              <span class="play-btn-left">
-                <span class="lang-icon">國</span>
-                <span class="lang-meta">
-                  <span class="lang-name">國語（中文）</span>
-                  <span class="lang-duration" data-i18n="durCtZh">片長 2 分 30 秒</span>
-                </span>
-              </span>
-              <span class="play-pill" data-i18n="playBtn">▶ 播放</span>
-            </button>
-
-            <button type="button" class="play-btn" data-exam="ct" data-lang="taigi">
-              <span class="play-btn-left">
-                <span class="lang-icon">台</span>
-                <span class="lang-meta">
-                  <span class="lang-name">台語（臺灣台語）</span>
-                  <span class="lang-duration" data-i18n="durCtTaigi">片長 3 分 00 秒</span>
-                </span>
-              </span>
-              <span class="play-pill" data-i18n="playBtn">▶ 播放</span>
-            </button>
-
-            <button type="button" class="play-btn" data-exam="ct" data-lang="en">
-              <span class="play-btn-left">
-                <span class="lang-icon">EN</span>
-                <span class="lang-meta">
-                  <span class="lang-name">English</span>
-                  <span class="lang-duration" data-i18n="durCtEn">2 min 44 sec</span>
-                </span>
-              </span>
-              <span class="play-pill">▶ Play</span>
-            </button>
-          </div>
-        </div>
-      </article>
-
-      <!-- MRI Card -->
-      <article class="exam-card" data-exam="mri">
-        <div class="card-cover">
-          <img src="assets/posters/mri-zh.jpg" alt="磁振造影檢查（MRI）衛教影片封面" loading="eager" />
-          <span class="exam-badge" data-i18n="mriBadge">MRI · 5 大安全重點</span>
-        </div>
-        <div class="card-body">
-          <div class="card-title-group">
-            <h3 data-i18n="mriTitle">磁振造影檢查（MRI）</h3>
-            <p class="card-subtitle" data-i18n="mriSub">Magnetic Resonance Imaging Pre-Exam Guide</p>
-          </div>
-          <ul class="card-topics">
-            <li data-i18n="mriTag1">必帶文件</li>
-            <li data-i18n="mriTag2">禁食與用藥</li>
-            <li data-i18n="mriTag3">無金屬衣著與禁帶物</li>
-            <li data-i18n="mriTag4">體內植入物</li>
-            <li data-i18n="mriTag5">防灼傷提醒</li>
-          </ul>
-          <div class="lang-list-label" data-i18n="chooseLang">選擇語言立即觀看：</div>
-          <div class="lang-buttons">
-            <button type="button" class="play-btn" data-exam="mri" data-lang="zh">
-              <span class="play-btn-left">
-                <span class="lang-icon">國</span>
-                <span class="lang-meta">
-                  <span class="lang-name">國語（中文）</span>
-                  <span class="lang-duration" data-i18n="durMriZh">片長 4 分 02 秒</span>
-                </span>
-              </span>
-              <span class="play-pill" data-i18n="playBtn">▶ 播放</span>
-            </button>
-
-            <button type="button" class="play-btn" data-exam="mri" data-lang="taigi">
-              <span class="play-btn-left">
-                <span class="lang-icon">台</span>
-                <span class="lang-meta">
-                  <span class="lang-name">台語（臺灣台語）</span>
-                  <span class="lang-duration" data-i18n="durMriTaigi">片長 5 分 17 秒</span>
-                </span>
-              </span>
-              <span class="play-pill" data-i18n="playBtn">▶ 播放</span>
-            </button>
-
-            <button type="button" class="play-btn" data-exam="mri" data-lang="en">
-              <span class="play-btn-left">
-                <span class="lang-icon">EN</span>
-                <span class="lang-meta">
-                  <span class="lang-name">English</span>
-                  <span class="lang-duration" data-i18n="durMriEn">4 min 03 sec</span>
-                </span>
-              </span>
-              <span class="play-pill">▶ Play</span>
-            </button>
-          </div>
-        </div>
-      </article>
-    </section>
-
-    <!-- Contact Information -->
-    <section class="info-section" aria-label="檢查室聯絡電話">
-      <div class="info-card" data-contact="ct">
-        <h4 data-i18n="ctContactTitle">CT 電腦斷層諮詢與改期電話</h4>
-        <p class="info-note" data-i18n="ctContactHours">服務時間：上班日 09:00–17:00</p>
-        <ul class="phone-list">
-          <li>
-            <span class="phone-loc" data-i18n="locEast">東址院區</span>
-            <a class="phone-link" href="tel:0223562301">02-23562301</a>
-          </li>
-          <li>
-            <span class="phone-loc" data-i18n="locChild">兒童醫院</span>
-            <a class="phone-link" href="tel:0223123456,270323">02-23123456 轉 270323 / 270335</a>
-          </li>
-          <li>
-            <span class="phone-loc" data-i18n="locHealth">健康大樓</span>
-            <a class="phone-link" href="tel:0223123456,278142">02-23123456 轉 278142</a>
-          </li>
-        </ul>
+    <!-- Step 1: Select Machine -->
+    <section id="stepExam" class="screen active" aria-label="選擇檢查儀器">
+      <div class="steps" aria-hidden="true">
+        <span class="step-pill current">1 選機器</span>
+        <span>→</span>
+        <span class="step-pill">2 選語言</span>
+        <span>→</span>
+        <span class="step-pill">3 看影片</span>
       </div>
 
-      <div class="info-card" data-contact="mri">
-        <h4 data-i18n="mriContactTitle">MRI 磁振造影諮詢與改期電話</h4>
-        <p class="info-note" data-i18n="mriContactHours">若體內有心律調節器等植入物或需改期，請提前致電檢查室</p>
-        <ul class="phone-list">
-          <li>
-            <span class="phone-loc" data-i18n="locEast1F">東址 1F</span>
-            <a class="phone-link" href="tel:0223562540">02-23562540</a>
-          </li>
-          <li>
-            <span class="phone-loc" data-i18n="locWest1F">西址 1F</span>
-            <a class="phone-link" href="tel:0223562636">02-23562636</a>
-          </li>
-          <li>
-            <span class="phone-loc" data-i18n="locChild3F">兒醫 3F</span>
-            <a class="phone-link" href="tel:0223123456,270323">02-23123456 轉 270323</a>
-          </li>
-          <li>
-            <span class="phone-loc" data-i18n="locHealthB1">健康大樓 B1</span>
-            <a class="phone-link" href="tel:0223123456,278142">02-23123456 轉 278142</a>
-          </li>
-        </ul>
+      <div class="screen-heading">
+        <h2>請選擇您的檢查儀器</h2>
+        <p>Select Your Exam</p>
+      </div>
+
+      <div class="exam-choices">
+        <button type="button" class="exam-choice-btn" data-exam="ct">
+          <div class="exam-thumb">
+            <img src="assets/posters/ct-zh.jpg" alt="電腦斷層檢查 CT" />
+            <span class="exam-code">CT</span>
+          </div>
+          <div class="exam-info">
+            <div>
+              <div class="exam-name">電腦斷層檢查</div>
+              <div class="exam-en">CT · Computed Tomography</div>
+            </div>
+            <span class="exam-arrow" aria-hidden="true">→</span>
+          </div>
+        </button>
+
+        <button type="button" class="exam-choice-btn" data-exam="mri">
+          <div class="exam-thumb">
+            <img src="assets/posters/mri-zh.jpg" alt="磁振造影檢查 MRI" />
+            <span class="exam-code">MRI</span>
+          </div>
+          <div class="exam-info">
+            <div>
+              <div class="exam-name">磁振造影檢查</div>
+              <div class="exam-en">MRI · Magnetic Resonance Imaging</div>
+            </div>
+            <span class="exam-arrow" aria-hidden="true">→</span>
+          </div>
+        </button>
       </div>
     </section>
 
-    <section class="extra-bar">
-      <a class="extra-link" href="https://harrywei90716.github.io/ntuh-imaging-forms/" target="_blank" rel="noopener noreferrer">
-        📄 <span data-i18n="formsLink">前往：臺大醫院影像醫學部檢查說明書查詢系統</span> ↗
-      </a>
-      <button type="button" id="openStaffModalBtn" class="staff-btn" data-i18n="staffBtn">🔗 分流網址（院內印 QR 用）</button>
+    <!-- Step 2: Select Language -->
+    <section id="stepLang" class="screen" aria-label="選擇播放語言">
+      <div class="steps" aria-hidden="true">
+        <span class="step-pill done">✓ 已選機器</span>
+        <span>→</span>
+        <span class="step-pill current">2 選語言</span>
+        <span>→</span>
+        <span class="step-pill">3 看影片</span>
+      </div>
+
+      <div class="back-row">
+        <button type="button" id="backToExamBtn" class="nav-back-btn">← 重新選機器</button>
+        <span id="selectedExamTag" class="selected-exam-tag ct">電腦斷層 CT</span>
+      </div>
+
+      <div class="screen-heading">
+        <h2>請選擇播放語言</h2>
+        <p>Select Language</p>
+      </div>
+
+      <div id="langChoices" class="lang-choices ct">
+        <button type="button" class="lang-choice-btn" data-lang="zh">
+          <span class="lang-left">
+            <span class="lang-badge">國</span>
+            <span>
+              <span class="lang-title">國語（中文）</span>
+              <span class="lang-sub" id="durZh">片長 2 分 30 秒</span>
+            </span>
+          </span>
+          <span class="lang-play-pill">▶ 播放</span>
+        </button>
+
+        <button type="button" class="lang-choice-btn" data-lang="taigi">
+          <span class="lang-left">
+            <span class="lang-badge">台</span>
+            <span>
+              <span class="lang-title">台語（臺灣台語）</span>
+              <span class="lang-sub" id="durTaigi">片長 3 分 00 秒</span>
+            </span>
+          </span>
+          <span class="lang-play-pill">▶ 播放</span>
+        </button>
+
+        <button type="button" class="lang-choice-btn" data-lang="en">
+          <span class="lang-left">
+            <span class="lang-badge">EN</span>
+            <span>
+              <span class="lang-title">English</span>
+              <span class="lang-sub" id="durEn">2 min 44 sec</span>
+            </span>
+          </span>
+          <span class="lang-play-pill">▶ Play</span>
+        </button>
+      </div>
     </section>
   </main>
 
-  <footer>
-    <span data-i18n="footerText">國立臺灣大學醫學院附設醫院 影像醫學部 · 檢查前衛教影片入口</span>
-  </footer>
-
-  <!-- Vertical Video Player Overlay -->
-  <div id="playerOverlay" class="player-overlay" role="dialog" aria-modal="true" aria-labelledby="playerTitle">
-    <div class="player-header">
-      <button type="button" id="closePlayerBtn" class="back-btn" data-i18n="backBtn">← 返回選單</button>
+  <!-- Step 3: Fullscreen Vertical Video Player -->
+  <section id="stepPlayer" class="player-screen" role="dialog" aria-modal="true" aria-labelledby="playerTitle">
+    <div class="player-bar">
+      <button type="button" id="backToLangBtn" class="player-back">← 返回</button>
       <div id="playerTitle" class="player-title">電腦斷層檢查（CT）</div>
-      <button type="button" id="shareVideoBtn" class="share-btn" data-i18n="shareBtn">分享</button>
+      <div style="width:72px;flex-shrink:0;"></div>
     </div>
 
-    <div class="player-lang-bar" role="tablist" aria-label="切換播放語言">
-      <button type="button" class="player-lang-pill" data-switch-lang="zh">國語</button>
-      <button type="button" class="player-lang-pill" data-switch-lang="taigi">台語</button>
-      <button type="button" class="player-lang-pill" data-switch-lang="en">English</button>
+    <div class="player-lang-tabs" role="tablist" aria-label="切換語言">
+      <button type="button" class="player-lang-tab" data-switch="zh">國語</button>
+      <button type="button" class="player-lang-tab" data-switch="taigi">台語</button>
+      <button type="button" class="player-lang-tab" data-switch="en">English</button>
     </div>
 
     <div class="player-stage">
-      <div class="video-frame">
+      <div class="video-box">
         <video id="videoEl" controls playsinline webkit-playsinline preload="metadata"></video>
-        <div id="playerStatus" class="player-status"></div>
+        <div id="playerOverlayMsg" class="player-overlay-msg"></div>
       </div>
     </div>
-  </div>
-
-  <!-- Staff Direct Links Modal -->
-  <div id="staffModal" class="dialog-backdrop" role="dialog" aria-modal="true" aria-labelledby="staffModalTitle">
-    <div class="dialog-box">
-      <div class="dialog-head">
-        <h3 id="staffModalTitle">分流網址（方便印製 QR Code）</h3>
-        <button type="button" id="closeStaffModalBtn" class="dialog-close" aria-label="關閉">×</button>
-      </div>
-      <p style="margin:0 0 14px; font-size:0.88rem; color:#64748b;">
-        可直接複製下列網址製作候診區海報或各檢查預約單專用 QR Code：
-      </p>
-      <div id="staffLinksContainer"></div>
-    </div>
-  </div>
-
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </section>
 
   <script>
-    const VIDEOS = {
+    const EXAMS = {
       ct: {
-        zhTitle: "電腦斷層檢查（CT）",
-        enTitle: "CT Scan Pre-Exam Guide",
+        tag: "電腦斷層 CT",
+        title: "電腦斷層檢查（CT）",
         langs: {
-          zh:    { src: "videos/ct-zh.mp4",    poster: "assets/posters/ct-zh.jpg",    label: "國語" },
-          taigi: { src: "videos/ct-taigi.mp4", poster: "assets/posters/ct-taigi.jpg", label: "台語" },
-          en:    { src: "videos/ct-en.mp4",    poster: "assets/posters/ct-en.jpg",    label: "English" }
+          zh:    { src: "videos/ct-zh.mp4",    poster: "assets/posters/ct-zh.jpg",    dur: "片長 2 分 30 秒" },
+          taigi: { src: "videos/ct-taigi.mp4", poster: "assets/posters/ct-taigi.jpg", dur: "片長 3 分 00 秒" },
+          en:    { src: "videos/ct-en.mp4",    poster: "assets/posters/ct-en.jpg",    dur: "2 min 44 sec" }
         }
       },
       mri: {
-        zhTitle: "磁振造影檢查（MRI）",
-        enTitle: "MRI Pre-Exam Guide",
+        tag: "磁振造影 MRI",
+        title: "磁振造影檢查（MRI）",
         langs: {
-          zh:    { src: "videos/mri-zh.mp4",    poster: "assets/posters/mri-zh.jpg",    label: "國語" },
-          taigi: { src: "videos/mri-taigi.mp4", poster: "assets/posters/mri-taigi.jpg", label: "台語" },
-          en:    { src: "videos/mri-en.mp4",    poster: "assets/posters/mri-en.jpg",    label: "English" }
+          zh:    { src: "videos/mri-zh.mp4",    poster: "assets/posters/mri-zh.jpg",    dur: "片長 4 分 02 秒" },
+          taigi: { src: "videos/mri-taigi.mp4", poster: "assets/posters/mri-taigi.jpg", dur: "片長 5 分 17 秒" },
+          en:    { src: "videos/mri-en.mp4",    poster: "assets/posters/mri-en.jpg",    dur: "4 min 03 sec" }
         }
       }
     };
 
-    const I18N = {
-      zh: {
-        deptTitle: "臺大醫院影像醫學部",
-        siteSubtitle: "檢查前衛教影片導覽 · Pre-Exam Video Guide",
-        introTitle: "請選擇您的檢查項目與播放語言",
-        introDesc: "建議開啟手機聲音觀看；影片長度約 2.5 至 5 分鐘，幫助您一次完成來院前準備。",
-        showAllBtn: "顯示全部檢查項目",
-        ctBadge: "CT · 4 項準備重點",
-        ctTitle: "電腦斷層檢查（CT）",
-        ctSub: "Computed Tomography Pre-Exam Guide",
-        ctTag1: "必帶文件與抽血",
-        ctTag2: "禁食與用藥",
-        ctTag3: "無金屬衣物",
-        ctTag4: "病史與報到",
-        mriBadge: "MRI · 5 大安全重點",
-        mriTitle: "磁振造影檢查（MRI）",
-        mriSub: "Magnetic Resonance Imaging Pre-Exam Guide",
-        mriTag1: "必帶文件",
-        mriTag2: "禁食與用藥",
-        mriTag3: "無金屬衣著與禁帶物",
-        mriTag4: "體內植入物",
-        mriTag5: "防灼傷提醒",
-        chooseLang: "選擇語言立即觀看：",
-        durCtZh: "片長 2 分 30 秒",
-        durCtTaigi: "片長 3 分 00 秒",
-        durCtEn: "2 min 44 sec",
-        durMriZh: "片長 4 分 02 秒",
-        durMriTaigi: "片長 5 分 17 秒",
-        durMriEn: "4 min 03 sec",
-        playBtn: "▶ 播放",
-        ctContactTitle: "CT 電腦斷層諮詢與改期電話",
-        ctContactHours: "服務時間：上班日 09:00–17:00",
-        mriContactTitle: "MRI 磁振造影諮詢與改期電話",
-        mriContactHours: "若體內有心律調節器等植入物或需改期，請提前致電檢查室",
-        locEast: "東址院區",
-        locChild: "兒童醫院",
-        locHealth: "健康大樓",
-        locEast1F: "東址 1F",
-        locWest1F: "西址 1F",
-        locChild3F: "兒醫 3F",
-        locHealthB1: "健康大樓 B1",
-        formsLink: "前往：臺大醫院影像醫學部檢查說明書查詢系統",
-        staffBtn: "🔗 分流網址（院內印 QR 用）",
-        footerText: "國立臺灣大學醫學院附設醫院 影像醫學部 · 檢查前衛教影片入口",
-        backBtn: "← 返回選單",
-        shareBtn: "分享",
-        loadingText: "影片載入中，請稍候…",
-        tapToPlay: "▶ 點擊開始播放",
-        errorText: "影片暫時無法載入，請確認網路連線後重試。",
-        retryBtn: "重新載入",
-        copiedToast: "已複製連結"
-      },
-      en: {
-        deptTitle: "NTUH Department of Medical Imaging",
-        siteSubtitle: "Pre-Exam Patient Education Video Guide",
-        introTitle: "Select Your Exam & Preferred Language",
-        introDesc: "Please turn on sound. Each vertical video takes 2.5 to 5 minutes to help you prepare smoothly.",
-        showAllBtn: "Show All Exams",
-        ctBadge: "CT · 4 Key Steps",
-        ctTitle: "CT Scan (Computed Tomography)",
-        ctSub: "電腦斷層檢查前衛教",
-        ctTag1: "Documents & Creatinine",
-        ctTag2: "Fasting & Meds",
-        ctTag3: "Metal-Free Clothing",
-        ctTag4: "History & Check-In",
-        mriBadge: "MRI · 5 Safety Steps",
-        mriTitle: "MRI (Magnetic Resonance Imaging)",
-        mriSub: "磁振造影檢查前衛教",
-        mriTag1: "Documents",
-        mriTag2: "Fasting & Meds",
-        mriTag3: "Clothing & Prohibited Items",
-        mriTag4: "Implants",
-        mriTag5: "Burn Safety",
-        chooseLang: "Choose language to watch:",
-        durCtZh: "Mandarin · 2m 30s",
-        durCtTaigi: "Taiwanese · 3m 00s",
-        durCtEn: "English · 2m 44s",
-        durMriZh: "Mandarin · 4m 02s",
-        durMriTaigi: "Taiwanese · 5m 17s",
-        durMriEn: "English · 4m 03s",
-        playBtn: "▶ Play",
-        ctContactTitle: "CT Exam Desk Phone",
-        ctContactHours: "Weekdays 09:00–17:00",
-        mriContactTitle: "MRI Exam Desk Phone",
-        mriContactHours: "Please call ahead if you have implants (e.g., pacemaker) or need to reschedule",
-        locEast: "East Campus",
-        locChild: "Children's Hospital",
-        locHealth: "Health Bldg.",
-        locEast1F: "East Campus 1F",
-        locWest1F: "West Campus 1F",
-        locChild3F: "Children's Hospital 3F",
-        locHealthB1: "Health Bldg. B1",
-        formsLink: "NTUH Medical Imaging Exam Instructions Lookup",
-        staffBtn: "🔗 Direct Links (for QR Codes)",
-        footerText: "National Taiwan University Hospital · Dept. of Medical Imaging",
-        backBtn: "← Back",
-        shareBtn: "Share",
-        loadingText: "Loading video…",
-        tapToPlay: "▶ Tap to Play",
-        errorText: "Unable to load video. Please check your connection and try again.",
-        retryBtn: "Retry",
-        copiedToast: "Link copied"
-      }
-    };
+    let currentExam = null;
+    let currentLang = null;
 
-    let currentUiLang = "zh";
-    let activeExam = null;
-    let activeLang = null;
-    let filterExam = null;
-
-    const examGrid = document.getElementById("examGrid");
-    const showAllBtn = document.getElementById("showAllBtn");
-    const playerOverlay = document.getElementById("playerOverlay");
+    const stepExam = document.getElementById("stepExam");
+    const stepLang = document.getElementById("stepLang");
+    const stepPlayer = document.getElementById("stepPlayer");
+    const selectedExamTag = document.getElementById("selectedExamTag");
+    const langChoices = document.getElementById("langChoices");
     const playerTitle = document.getElementById("playerTitle");
     const videoEl = document.getElementById("videoEl");
-    const playerStatus = document.getElementById("playerStatus");
-    const toastEl = document.getElementById("toast");
+    const overlayMsg = document.getElementById("playerOverlayMsg");
 
-    function showToast(msg) {
-      toastEl.textContent = msg;
-      toastEl.classList.add("show");
-      clearTimeout(showToast._t);
-      showToast._t = setTimeout(() => toastEl.classList.remove("show"), 2200);
+    function updateUrl(exam, lang, push = true) {
+      const url = new URL(window.location.href);
+      if (exam) url.searchParams.set("exam", exam); else url.searchParams.delete("exam");
+      if (lang) url.searchParams.set("lang", lang); else url.searchParams.delete("lang");
+      const state = { exam, lang };
+      if (push) history.pushState(state, "", url.toString());
+      else history.replaceState(state, "", url.toString());
     }
 
-    function applyUiLang(lang) {
-      currentUiLang = lang === "en" ? "en" : "zh";
-      document.documentElement.lang = currentUiLang === "en" ? "en" : "zh-Hant";
-      const dict = I18N[currentUiLang];
-      document.querySelectorAll("[data-i18n]").forEach((el) => {
-        const key = el.getAttribute("data-i18n");
-        if (dict[key]) el.textContent = dict[key];
-      });
-      document.querySelectorAll(".ui-lang-btn").forEach((btn) => {
-        btn.classList.toggle("active", btn.dataset.uiLang === currentUiLang);
-      });
-      if (activeExam) updatePlayerHeader();
+    function stopVideo() {
+      videoEl.pause();
+      videoEl.removeAttribute("src");
+      videoEl.load();
+      setOverlay(null);
     }
 
-    function applyExamFilter(exam) {
-      filterExam = exam && VIDEOS[exam] ? exam : null;
-      document.querySelectorAll(".exam-card").forEach((card) => {
-        card.classList.toggle("hidden", !!filterExam && card.dataset.exam !== filterExam);
-      });
-      examGrid.classList.toggle("single-exam", !!filterExam);
-      showAllBtn.classList.toggle("visible", !!filterExam);
-    }
-
-    function setStatus(type) {
-      const dict = I18N[currentUiLang];
-      if (!type) {
-        playerStatus.classList.remove("visible");
-        playerStatus.innerHTML = "";
+    function setOverlay(mode) {
+      if (!mode) {
+        overlayMsg.classList.remove("visible");
+        overlayMsg.innerHTML = "";
         return;
       }
-      playerStatus.classList.add("visible");
-      if (type === "loading") {
-        playerStatus.innerHTML = `<div class="spinner"></div><div>${dict.loadingText}</div>`;
-      } else if (type === "tap") {
-        playerStatus.innerHTML = `<button type="button" class="big-play-overlay" id="overlayPlayBtn">${dict.tapToPlay}</button>`;
-        document.getElementById("overlayPlayBtn").addEventListener("click", () => {
-          setStatus(null);
+      overlayMsg.classList.add("visible");
+      if (mode === "loading") {
+        overlayMsg.innerHTML = `<div class="spinner"></div><div>影片載入中…</div>`;
+      } else if (mode === "tap") {
+        overlayMsg.innerHTML = `<button type="button" class="overlay-action-btn" id="tapPlayBtn">▶ 點擊開始播放</button>`;
+        document.getElementById("tapPlayBtn").addEventListener("click", () => {
+          setOverlay(null);
           videoEl.play().catch(() => {});
         });
-      } else if (type === "error") {
-        playerStatus.innerHTML = `
-          <div>${dict.errorText}</div>
-          <button type="button" class="big-play-overlay" id="overlayRetryBtn">${dict.retryBtn}</button>
+      } else if (mode === "error") {
+        overlayMsg.innerHTML = `
+          <div>影片暫時無法載入，請確認網路後重試</div>
+          <button type="button" class="overlay-action-btn" id="retryBtn">重新載入</button>
         `;
-        document.getElementById("overlayRetryBtn").addEventListener("click", () => {
-          loadVideo(activeExam, activeLang, true);
+        document.getElementById("retryBtn").addEventListener("click", () => {
+          playVideo(currentExam, currentLang, { push: false, autoplay: true });
         });
       }
     }
 
-    function updatePlayerHeader() {
-      const info = VIDEOS[activeExam];
-      playerTitle.textContent = currentUiLang === "en" ? info.enTitle : info.zhTitle;
-      document.querySelectorAll(".player-lang-pill").forEach((pill) => {
-        pill.classList.toggle("active", pill.dataset.switchLang === activeLang);
-      });
+    function showExamStep(push = true) {
+      stopVideo();
+      currentExam = null;
+      currentLang = null;
+      document.body.classList.remove("player-active");
+      stepPlayer.classList.remove("active");
+      stepLang.classList.remove("active");
+      stepExam.classList.add("active");
+      updateUrl(null, null, push);
     }
 
-    function loadVideo(exam, lang, tryAutoplay) {
-      activeExam = exam;
-      activeLang = lang;
-      const entry = VIDEOS[exam].langs[lang];
-      updatePlayerHeader();
+    function showLangStep(exam, push = true) {
+      if (!EXAMS[exam]) return showExamStep(false);
+      stopVideo();
+      currentExam = exam;
+      currentLang = null;
 
-      setStatus("loading");
+      const info = EXAMS[exam];
+      selectedExamTag.textContent = info.tag;
+      selectedExamTag.className = `selected-exam-tag ${exam}`;
+      langChoices.className = `lang-choices ${exam}`;
+      document.getElementById("durZh").textContent = info.langs.zh.dur;
+      document.getElementById("durTaigi").textContent = info.langs.taigi.dur;
+      document.getElementById("durEn").textContent = info.langs.en.dur;
+
+      document.body.classList.remove("player-active");
+      stepPlayer.classList.remove("active");
+      stepExam.classList.remove("active");
+      stepLang.classList.add("active");
+      updateUrl(exam, null, push);
+    }
+
+    function playVideo(exam, lang, { push = true, autoplay = true } = {}) {
+      if (!EXAMS[exam] || !EXAMS[exam].langs[lang]) return;
+      currentExam = exam;
+      currentLang = lang;
+
+      const info = EXAMS[exam];
+      const entry = info.langs[lang];
+      playerTitle.textContent = info.title;
+      document.querySelectorAll(".player-lang-tab").forEach((tab) => {
+        tab.classList.toggle("active", tab.dataset.switch === lang);
+      });
+
+      document.body.classList.add("player-active");
+      stepExam.classList.remove("active");
+      stepLang.classList.remove("active");
+      stepPlayer.classList.add("active");
+
+      setOverlay("loading");
       videoEl.pause();
       videoEl.poster = entry.poster;
       videoEl.src = entry.src;
       videoEl.load();
 
-      if (tryAutoplay) {
-        const playPromise = videoEl.play();
-        if (playPromise && typeof playPromise.then === "function") {
-          playPromise
-            .then(() => setStatus(null))
-            .catch(() => setStatus("tap"));
+      if (autoplay) {
+        const p = videoEl.play();
+        if (p && typeof p.then === "function") {
+          p.then(() => setOverlay(null)).catch(() => setOverlay("tap"));
         }
       } else {
-        setStatus("tap");
+        setOverlay("tap");
       }
+
+      updateUrl(exam, lang, push);
     }
 
-    function openPlayer(exam, lang, { pushHistory = true, tryAutoplay = true } = {}) {
-      if (!VIDEOS[exam] || !VIDEOS[exam].langs[lang]) return;
-      playerOverlay.classList.add("open");
-      document.body.classList.add("modal-open");
-      loadVideo(exam, lang, tryAutoplay);
-
-      if (pushHistory) {
-        const url = new URL(window.location.href);
-        url.searchParams.set("exam", exam);
-        url.searchParams.set("lang", lang);
-        history.pushState({ playerOpen: true, exam, lang }, "", url.toString());
-      }
-    }
-
-    function closePlayer({ fromPopState = false } = {}) {
-      if (!playerOverlay.classList.contains("open")) return;
-      videoEl.pause();
-      videoEl.removeAttribute("src");
-      videoEl.load();
-      setStatus(null);
-      playerOverlay.classList.remove("open");
-      document.body.classList.remove("modal-open");
-      activeExam = null;
-      activeLang = null;
-
-      if (!fromPopState) {
-        const url = new URL(window.location.href);
-        url.searchParams.delete("lang");
-        if (!filterExam) url.searchParams.delete("exam");
-        history.replaceState({}, "", url.toString());
-      }
-    }
-
-    // Video lifecycle events
-    videoEl.addEventListener("playing", () => setStatus(null));
-    videoEl.addEventListener("canplay", () => {
-      if (!videoEl.paused) setStatus(null);
-    });
-    videoEl.addEventListener("waiting", () => {
-      if (!videoEl.paused) setStatus("loading");
-    });
-    videoEl.addEventListener("error", () => {
-      if (playerOverlay.classList.contains("open") && videoEl.getAttribute("src")) {
-        setStatus("error");
-      }
+    // Events
+    document.querySelectorAll(".exam-choice-btn").forEach((btn) => {
+      btn.addEventListener("click", () => showLangStep(btn.dataset.exam, true));
     });
 
-    // UI button handlers
-    document.querySelectorAll(".ui-lang-btn").forEach((btn) => {
-      btn.addEventListener("click", () => applyUiLang(btn.dataset.uiLang));
-    });
-
-    document.querySelectorAll(".play-btn").forEach((btn) => {
+    document.querySelectorAll(".lang-choice-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
-        openPlayer(btn.dataset.exam, btn.dataset.lang, { pushHistory: true, tryAutoplay: true });
+        if (!currentExam) return;
+        playVideo(currentExam, btn.dataset.lang, { push: true, autoplay: true });
       });
     });
 
-    document.querySelectorAll(".player-lang-pill").forEach((pill) => {
-      pill.addEventListener("click", () => {
-        const nextLang = pill.dataset.switchLang;
-        if (!activeExam || nextLang === activeLang) return;
-        loadVideo(activeExam, nextLang, true);
-        const url = new URL(window.location.href);
-        url.searchParams.set("exam", activeExam);
-        url.searchParams.set("lang", nextLang);
-        history.replaceState({ playerOpen: true, exam: activeExam, lang: nextLang }, "", url.toString());
+    document.querySelectorAll(".player-lang-tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        if (!currentExam || tab.dataset.switch === currentLang) return;
+        playVideo(currentExam, tab.dataset.switch, { push: false, autoplay: true });
       });
     });
 
-    document.getElementById("closePlayerBtn").addEventListener("click", () => closePlayer());
+    document.getElementById("backToExamBtn").addEventListener("click", () => showExamStep(true));
+    document.getElementById("backToLangBtn").addEventListener("click", () => showLangStep(currentExam, true));
 
-    showAllBtn.addEventListener("click", () => {
-      applyExamFilter(null);
-      const url = new URL(window.location.href);
-      url.searchParams.delete("exam");
-      url.searchParams.delete("lang");
-      history.replaceState({}, "", url.toString());
-    });
-
-    document.getElementById("shareVideoBtn").addEventListener("click", async () => {
-      if (!activeExam || !activeLang) return;
-      const url = new URL(window.location.href);
-      url.searchParams.set("exam", activeExam);
-      url.searchParams.set("lang", activeLang);
-      const shareUrl = url.toString();
-      const title = `${VIDEOS[activeExam].zhTitle}（${VIDEOS[activeExam].langs[activeLang].label}）`;
-
-      if (navigator.share) {
-        try {
-          await navigator.share({ title, url: shareUrl });
-          return;
-        } catch (_) {}
+    videoEl.addEventListener("playing", () => setOverlay(null));
+    videoEl.addEventListener("canplay", () => { if (!videoEl.paused) setOverlay(null); });
+    videoEl.addEventListener("waiting", () => { if (!videoEl.paused) setOverlay("loading"); });
+    videoEl.addEventListener("error", () => {
+      if (stepPlayer.classList.contains("active") && videoEl.getAttribute("src")) {
+        setOverlay("error");
       }
-      copyText(shareUrl);
     });
 
-    async function copyText(text) {
-      try {
-        await navigator.clipboard.writeText(text);
-        showToast(I18N[currentUiLang].copiedToast);
-      } catch (_) {
-        const ta = document.createElement("textarea");
-        ta.value = text;
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand("copy");
-        ta.remove();
-        showToast(I18N[currentUiLang].copiedToast);
-      }
-    }
-
-    // Staff Direct Links Modal
-    const staffModal = document.getElementById("staffModal");
-    const staffLinksContainer = document.getElementById("staffLinksContainer");
-
-    function renderStaffLinks() {
-      const base = window.location.origin + window.location.pathname;
-      const items = [
-        { label: "總入口（同時顯示 CT 與 MRI）", url: base },
-        { label: "CT 電腦斷層專用入口（預約單用）", url: `${base}?exam=ct` },
-        { label: "MRI 磁振造影專用入口（預約單用）", url: `${base}?exam=mri` }
-      ];
-      staffLinksContainer.innerHTML = items.map((item, idx) => `
-        <div class="link-row">
-          <div class="link-row-label">${item.label}</div>
-          <div class="link-row-url">
-            <input type="text" readonly value="${item.url}" id="staffUrl_${idx}" />
-            <button type="button" class="copy-sm-btn" data-copy-url="${item.url}">複製</button>
-          </div>
-        </div>
-      `).join("");
-
-      staffLinksContainer.querySelectorAll("[data-copy-url]").forEach((btn) => {
-        btn.addEventListener("click", () => copyText(btn.dataset.copyUrl));
-      });
-    }
-
-    document.getElementById("openStaffModalBtn").addEventListener("click", () => {
-      renderStaffLinks();
-      staffModal.classList.add("open");
-    });
-
-    document.getElementById("closeStaffModalBtn").addEventListener("click", () => {
-      staffModal.classList.remove("open");
-    });
-
-    staffModal.addEventListener("click", (e) => {
-      if (e.target === staffModal) staffModal.classList.remove("open");
-    });
-
-    // Browser back button & Escape key
-    window.addEventListener("popstate", (e) => {
-      if (e.state && e.state.playerOpen) {
-        openPlayer(e.state.exam, e.state.lang, { pushHistory: false, tryAutoplay: false });
+    window.addEventListener("popstate", () => {
+      const params = new URLSearchParams(window.location.search);
+      const exam = (params.get("exam") || "").toLowerCase();
+      const lang = (params.get("lang") || "").toLowerCase();
+      if (exam && EXAMS[exam] && lang && EXAMS[exam].langs[lang]) {
+        playVideo(exam, lang, { push: false, autoplay: false });
+      } else if (exam && EXAMS[exam]) {
+        showLangStep(exam, false);
       } else {
-        closePlayer({ fromPopState: true });
+        showExamStep(false);
       }
     });
 
     window.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") {
-        if (staffModal.classList.contains("open")) {
-          staffModal.classList.remove("open");
-        } else if (playerOverlay.classList.contains("open")) {
-          closePlayer();
-        }
+      if (e.key === "Escape" && stepPlayer.classList.contains("active")) {
+        showLangStep(currentExam, true);
       }
     });
 
-    // Initial URL parameter bootstrap
+    // Init from URL params
     (function init() {
       const params = new URLSearchParams(window.location.search);
-      const ui = (params.get("ui") || "").toLowerCase();
       const exam = (params.get("exam") || "").toLowerCase();
       const lang = (params.get("lang") || "").toLowerCase();
-
-      applyUiLang(ui === "en" ? "en" : "zh");
-      if (exam && VIDEOS[exam]) {
-        applyExamFilter(exam);
-        if (lang && VIDEOS[exam].langs[lang]) {
-          openPlayer(exam, lang, { pushHistory: false, tryAutoplay: false });
-        }
+      if (exam && EXAMS[exam] && lang && EXAMS[exam].langs[lang]) {
+        playVideo(exam, lang, { push: false, autoplay: false });
+      } else if (exam && EXAMS[exam]) {
+        showLangStep(exam, false);
+      } else {
+        showExamStep(false);
       }
     })();
   </script>
