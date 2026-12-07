@@ -136,13 +136,14 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
-      font-size: 0.96rem;
+      font-size: 0.88rem;
       font-weight: 800;
       color: var(--muted);
+      flex-wrap: nowrap;
     }
 
     .step-pill {
-      padding: 6px 12px;
+      padding: 5px 11px;
       border-radius: 999px;
       background: #e2eaf3;
       color: var(--muted);
@@ -361,7 +362,7 @@
     .lang-choice-btn {
       appearance: none;
       width: 100%;
-      min-height: 98px;
+      min-height: 88px;
       border: 2.5px solid var(--border);
       background: var(--surface);
       border-radius: 20px;
@@ -434,24 +435,12 @@
       border: 2px solid #bfdbfe;
     }
 
-    .lang-text {
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
-    }
-
     .lang-title {
-      font-size: 1.56rem;
+      font-size: 1.72rem;
       font-weight: 900;
       color: var(--navy);
       line-height: 1.2;
-    }
-
-    .lang-sub {
-      margin-top: 4px;
-      font-size: 1.04rem;
-      color: var(--subtext);
-      font-weight: 700;
+      white-space: nowrap;
     }
 
     .lang-play-pill {
@@ -650,7 +639,7 @@
       <!-- Step 1: Select Machine (Bilingual) -->
       <section id="stepExam" class="screen active" aria-label="選擇檢查機器 Select Your Exam">
         <div class="steps" aria-hidden="true">
-          <span class="step-pill current">1 選機器 Exam</span>
+          <span class="step-pill current">1 選機器</span>
           <span>→</span>
           <span class="step-pill">2 選語言</span>
           <span>→</span>
@@ -692,7 +681,7 @@
         <div class="steps" aria-hidden="true">
           <span class="step-pill done">✓ 已選機器</span>
           <span>→</span>
-          <span class="step-pill current">2 選語言 Language</span>
+          <span class="step-pill current">2 選語言</span>
           <span>→</span>
           <span class="step-pill">3 播放</span>
         </div>
@@ -711,10 +700,7 @@
           <button type="button" class="lang-choice-btn" data-lang="zh">
             <span class="lang-left">
               <span class="lang-badge">國</span>
-              <span class="lang-text">
-                <span class="lang-title">國語（中文）</span>
-                <span class="lang-sub" id="durZh">Mandarin · 2 分 30 秒</span>
-              </span>
+              <span class="lang-title">國語</span>
             </span>
             <span class="lang-play-pill">▶ 播放</span>
           </button>
@@ -722,10 +708,7 @@
           <button type="button" class="lang-choice-btn" data-lang="taigi">
             <span class="lang-left">
               <span class="lang-badge">台</span>
-              <span class="lang-text">
-                <span class="lang-title">台語（臺灣台語）</span>
-                <span class="lang-sub" id="durTaigi">Taiwanese · 3 分 00 秒</span>
-              </span>
+              <span class="lang-title">台語</span>
             </span>
             <span class="lang-play-pill">▶ 播放</span>
           </button>
@@ -733,10 +716,7 @@
           <button type="button" class="lang-choice-btn" data-lang="en">
             <span class="lang-left">
               <span class="lang-badge">EN</span>
-              <span class="lang-text">
-                <span class="lang-title">English</span>
-                <span class="lang-sub" id="durEn">英語 · 2 min 44 sec</span>
-              </span>
+              <span class="lang-title">English</span>
             </span>
             <span class="lang-play-pill">▶ Play</span>
           </button>
@@ -773,18 +753,18 @@
         tag: "電腦斷層 CT",
         title: "電腦斷層 CT Scan",
         langs: {
-          zh:    { src: "videos/ct-zh.mp4",    poster: "assets/posters/ct-zh.jpg",    dur: "Mandarin · 2 分 30 秒" },
-          taigi: { src: "videos/ct-taigi.mp4", poster: "assets/posters/ct-taigi.jpg", dur: "Taiwanese · 3 分 00 秒" },
-          en:    { src: "videos/ct-en.mp4",    poster: "assets/posters/ct-en.jpg",    dur: "英語 · 2 min 44 sec" }
+          zh:    { src: "videos/ct-zh.mp4",    poster: "assets/posters/ct-zh.jpg" },
+          taigi: { src: "videos/ct-taigi.mp4", poster: "assets/posters/ct-taigi.jpg" },
+          en:    { src: "videos/ct-en.mp4",    poster: "assets/posters/ct-en.jpg" }
         }
       },
       mri: {
         tag: "磁振造影 MRI",
         title: "磁振造影 MRI",
         langs: {
-          zh:    { src: "videos/mri-zh.mp4",    poster: "assets/posters/mri-zh.jpg",    dur: "Mandarin · 4 分 02 秒" },
-          taigi: { src: "videos/mri-taigi.mp4", poster: "assets/posters/mri-taigi.jpg", dur: "Taiwanese · 5 分 17 秒" },
-          en:    { src: "videos/mri-en.mp4",    poster: "assets/posters/mri-en.jpg",    dur: "英語 · 4 min 03 sec" }
+          zh:    { src: "videos/mri-zh.mp4",    poster: "assets/posters/mri-zh.jpg" },
+          taigi: { src: "videos/mri-taigi.mp4", poster: "assets/posters/mri-taigi.jpg" },
+          en:    { src: "videos/mri-en.mp4",    poster: "assets/posters/mri-en.jpg" }
         }
       }
     };
@@ -865,9 +845,6 @@
       selectedExamTag.textContent = info.tag;
       selectedExamTag.className = `selected-exam-tag ${exam}`;
       langChoices.className = `lang-choices ${exam}`;
-      document.getElementById("durZh").textContent = info.langs.zh.dur;
-      document.getElementById("durTaigi").textContent = info.langs.taigi.dur;
-      document.getElementById("durEn").textContent = info.langs.en.dur;
 
       document.body.classList.remove("player-active");
       stepPlayer.classList.remove("active");
