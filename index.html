@@ -245,13 +245,13 @@
     }
 
     .exam-code {
-      width: 80px;
-      height: 80px;
+      width: 74px;
+      height: 74px;
       border-radius: 18px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.85rem;
+      font-size: 1.75rem;
       font-weight: 900;
       color: #fff;
       letter-spacing: 0.5px;
@@ -272,28 +272,29 @@
     }
 
     .exam-name {
-      font-size: 1.78rem;
+      font-size: clamp(1.5rem, 6.2vw, 1.82rem);
       font-weight: 900;
       color: var(--navy);
       line-height: 1.2;
+      white-space: nowrap;
     }
 
     .exam-en {
-      margin-top: 6px;
-      font-size: 1.1rem;
+      margin-top: 5px;
+      font-size: clamp(0.95rem, 3.8vw, 1.08rem);
       color: var(--subtext);
       font-weight: 800;
-      line-height: 1.3;
+      line-height: 1.28;
     }
 
     .exam-arrow {
-      width: 46px;
-      height: 46px;
+      width: 42px;
+      height: 42px;
       border-radius: 50%;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.45rem;
+      font-size: 1.35rem;
       font-weight: 900;
       color: #fff;
       flex-shrink: 0;
@@ -611,7 +612,7 @@
             <div class="exam-main">
               <span class="exam-code">CT</span>
               <div class="exam-labels">
-                <div class="exam-name">電腦斷層檢查</div>
+                <div class="exam-name">電腦斷層</div>
                 <div class="exam-en">Computed Tomography</div>
               </div>
             </div>
@@ -622,7 +623,7 @@
             <div class="exam-main">
               <span class="exam-code">MRI</span>
               <div class="exam-labels">
-                <div class="exam-name">磁振造影檢查</div>
+                <div class="exam-name">磁振造影</div>
                 <div class="exam-en">Magnetic Resonance Imaging</div>
               </div>
             </div>
