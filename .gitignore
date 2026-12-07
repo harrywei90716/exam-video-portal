@@ -1,0 +1,12 @@
+# Video binaries are hosted on GitHub Releases (never tracked in Git history)
+*.mp4
+*.mov
+*.mkv
+*.webm
+videos/
+release_videos/
+_site/
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
