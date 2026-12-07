@@ -28,7 +28,7 @@ jobs:
         run: |
           mkdir -p _site
           cp index.html .nojekyll _site/
-          cp -r assets _site/
+          cp -r assets ct mri _site/
 
       - name: Setup Pages
         uses: actions/configure-pages@v5

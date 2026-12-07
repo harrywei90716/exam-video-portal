@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f2942" />
+  <meta name="description" content="臺大醫院影像醫學部｜磁振造影（MRI）檢查前衛教影片" />
+  <title>臺大醫院影像醫學部｜磁振造影（MRI）衛教影片</title>
+  <link rel="stylesheet" href="../assets/portal.css" />
+</head>
+<body class="theme-mri">
+  <div class="phone-shell">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="logo-badge">
+          <img src="../assets/ntuh_logo.png" alt="臺大醫院 NTUH" />
+        </div>
+        <div class="brand-text">
+          <h1>臺大醫院影像醫學部</h1>
+          <p>NTUH Pre-Exam Video</p>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <div class="exam-banner">
+        <span class="exam-code">MRI</span>
+        <div class="exam-labels">
+          <div class="exam-name">磁振造影</div>
+          <div class="exam-en">Magnetic Resonance Imaging</div>
+        </div>
+      </div>
+
+      <div class="screen-heading">
+        <h2>請選擇播放語言</h2>
+        <p class="en-heading">Please Select Language</p>
+      </div>
+
+      <div class="lang-choices">
+        <button type="button" class="lang-choice-btn" data-lang="zh">
+          <span class="lang-left">
+            <span class="lang-badge">國</span>
+            <span class="lang-title">國語</span>
+          </span>
+          <span class="lang-play-pill">▶ 播放</span>
+        </button>
+
+        <button type="button" class="lang-choice-btn" data-lang="taigi">
+          <span class="lang-left">
+            <span class="lang-badge">台</span>
+            <span class="lang-title">台語</span>
+          </span>
+          <span class="lang-play-pill">▶ 播放</span>
+        </button>
+
+        <button type="button" class="lang-choice-btn" data-lang="en">
+          <span class="lang-left">
+            <span class="lang-badge">EN</span>
+            <span class="lang-title">English</span>
+          </span>
+          <span class="lang-play-pill">▶ Play</span>
+        </button>
+      </div>
+    </main>
+  </div>
+
+  <section id="stepPlayer" class="player-screen" role="dialog" aria-modal="true" aria-label="磁振造影衛教影片播放">
+    <button type="button" id="backBtn" class="floating-back" aria-label="返回選語言">←</button>
+    <div id="videoBox" class="video-box"></div>
+  </section>
+
+  <script src="../assets/player.js"></script>
+  <script>
+    initExamPortal({
+      title: "磁振造影 MRI",
+      langs: {
+        zh:    { ytId: "Hiiz4LkRtTw", hl: "zh-TW" },
+        taigi: { ytId: "OXuL7q9AmwE", hl: "zh-TW" },
+        en:    { ytId: "Y6JfTs3f_Jo", hl: "en" }
+      }
+    });
+  </script>
+</body>
+</html>
